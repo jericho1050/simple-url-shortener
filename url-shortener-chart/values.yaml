@@ -1,0 +1,20 @@
+namespace: dev
+replicaCount: 1
+name: simple-url-shortener-api
+image:
+  repository: url-pro
+  tag: v1
+  pullPolicy: Never
+port: 3000
+redis:
+  host: redis-svc
+  port: 6379
+service:
+  type: ClusterIP
+  port: 3000
+  targetPort: 3000
+  nodePort: 3000
+  protocol: TCP
+  selector:
+    app: simple-url-shortener-api
+

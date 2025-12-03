@@ -1,0 +1,13 @@
+apiVersion: autoscaling/v1
+kind: HorizontalPodAutoscaler
+metadata:
+  name: simple-url-shortener-api-hpa
+  namespace: "{{ .Values.namespace }}"
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: simple-url-shortener-api
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 50

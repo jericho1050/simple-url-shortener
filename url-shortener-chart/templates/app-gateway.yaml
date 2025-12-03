@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: simple-url-shortener-api-ingress
+  namespace: "{{ .Values.namespace }}"
+spec:
+  rules:
+    - host: shortener.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: simple-url-shortener-api-svc
+                port:
+                  number: 3000
